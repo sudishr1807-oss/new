@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sud — Creative Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: linear-gradient(135deg,#ffecd2 0%, #fcb69f 40%, #a1c4fd 100%);
+      --card: rgba(255,255,255,0.85);
+      --accent1: #ff6b6b;
+      --accent2: #ffd166;
+      --accent3: #6bc6ff;
+      --accent4: #b57aff;
+      --glass: rgba(255,255,255,0.6);
+      --radius: 18px;
+      --maxw: 1100px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; margin:0; min-height:100vh; background:var(--bg); color:#111; -webkit-font-smoothing:antialiased;}
+    .wrap{max-width:var(--maxw); margin:40px auto; padding:28px;}
+
+    header{display:grid; grid-template-columns:1fr 380px; gap:28px; align-items:center;}
+    .hero{background:var(--card); padding:28px; border-radius:var(--radius); box-shadow:0 10px 30px rgba(17,17,17,0.08);}
+    h1{font-size:44px; margin:0 0 6px;}
+    .tag{font-weight:600; color:#333; margin-bottom:12px}
+    .bio{font-size:15px; line-height:1.6; color:#222}
+
+    .card-visual{height:320px; border-radius:var(--radius); display:flex; align-items:center; justify-content:center; background:conic-gradient(from 180deg at 50% 50%, rgba(255,107,107,0.18), rgba(255,209,102,0.18), rgba(107,198,255,0.18)); overflow:hidden; position:relative}
+    .avatar-wrap{width:85%; height:85%; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6)); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; backdrop-filter: blur(6px); box-shadow:0 6px 20px rgba(12,12,40,0.06); padding:18px}
+    .avatar-emoji{font-size:64px}
+    .avatar-name{font-weight:700; font-size:22px}
+    .avatar-role{font-size:13px; color:#444}
+
+    section{margin-top:24px}
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+
+    .card{background:var(--glass); padding:18px; border-radius:14px; box-shadow:0 6px 20px rgba(12,12,40,0.05); transition:transform .3s ease;}
+    .card:hover{transform:translateY(-5px);}
+    .skills{display:flex; flex-wrap:wrap; gap:10px}
+    .chip{padding:8px 12px; background:linear-gradient(90deg,var(--accent1),var(--accent3)); color:white; border-radius:999px; font-weight:600; font-size:13px}
+
+    .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    .thumb{height:150px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.5)); display:flex; align-items:center; justify-content:center; color:#555; font-weight:700; box-shadow:0 6px 18px rgba(12,12,40,0.06); cursor:pointer; transition:transform .3s ease, box-shadow .3s ease;}
+    .thumb:hover{transform:translateY(-5px); box-shadow:0 8px 22px rgba(12,12,40,0.1)}
+
+    .btn{display:inline-block; padding:10px 16px; border-radius:12px; background:linear-gradient(90deg,var(--accent2),var(--accent3)); color:#111; font-weight:700; text-decoration:none; transition:all .2s}
+    .btn:hover{opacity:0.85; transform:translateY(-2px)}
+
+    img.card-img{width:100%; aspect-ratio:1/1; border-radius:12px; object-fit:cover; margin-bottom:12px; transition:transform .4s ease, box-shadow .3s ease;}
+    .card:hover img.card-img{transform:scale(1.05); box-shadow:0 6px 18px rgba(0,0,0,0.15);}
+
+    @media (max-width:980px){header{grid-template-columns:1fr;} .grid{grid-template-columns:1fr;} .gallery{grid-template-columns:repeat(2,1fr);} }
+    @media (max-width:520px){.gallery{grid-template-columns:1fr;} .avatar-emoji{font-size:48px} h1{font-size:30px}}
+
+    .sparkle{position:absolute; width:14px; height:14px; border-radius:50%; opacity:0.9; filter:blur(.4px);}
+    .sparkle.p1{background:var(--accent1); top:14%; left:8%; transform:rotate(25deg); animation:float 6s ease-in-out infinite}
+    .sparkle.p2{background:var(--accent2); bottom:18%; right:12%; animation:float 5s ease-in-out infinite}
+    .sparkle.p3{background:var(--accent3); top:72%; left:58%; animation:float 7s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(20deg)}100%{transform:translateY(0) rotate(0)}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="hero">
+        <h1>Sud <span style="font-weight:400;color:#5a5a5a">— Aspiring Character Artist</span></h1>
+        <div class="tag">Student at The One Academy • Digital & Traditional Drawing</div>
+        <p class="bio">Hi — I'm Sud, a passionate student at The One Academy who loves bringing characters to life with both digital and traditional media. I enjoy designing playful and whimsical characters inspired by games like <em>Poppy Playtime</em> and <em>Cookie Run Kingdom</em>. I’m building my skills in character design, sketching, and digital painting — and I’m excited to share my creations here.</p>
+        <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn" href="#gallery" style="background:linear-gradient(90deg,var(--accent1),#ffd166)">See my gallery</a>
+        </div>
+      </div>
+      <div class="card-visual">
+        <div class="avatar-wrap">
+          <div class="avatar-emoji">🎨✨</div>
+          <div class="avatar-name">Sud</div>
+          <div class="avatar-role">Student & Character Artist</div>
+          <div style="font-size:13px;color:#333;margin-top:6px;text-align:center;max-width:220px">Loves characters, sketchbooks, and colourful worlds.</div>
+        </div>
+        <div class="sparkle p1"></div>
+        <div class="sparkle p2"></div>
+        <div class="sparkle p3"></div>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="grid">
+        <div class="card">
+          <h3>About Me</h3>
+          <p>I'm studying at The One Academy and I love drawing—both digitally and traditionally. My favourite subjects are expressive and playful characters inspired by games. I’m improving my anatomy, posing, and storytelling through art. This portfolio will grow as I develop more works and refine my artistic voice.</p>
+        </div>
+        <div class="card">
+          <h3>Skills</h3>
+          <div class="skills">
+            <div class="chip">Character Sketching</div>
+            <div class="chip">Digital Painting</div>
+            <div class="chip">Traditional Media</div>
+            <div class="chip">Anatomy Basics</div>
+            <div class="chip">Colour & Lighting</div>
+            <div class="chip">Concept Design</div>
+            <div class="chip">Storytelling</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Education</h3>
+          <p><strong>The One Academy</strong><br>Currently studying visual arts and character design, exploring digital illustration and conceptual development.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h3>Gallery (Work in Progress)</h3>
+      <p>These placeholders will be replaced with artwork. Click any to preview or learn what’s coming next!</p>
+      <div class="gallery">
+        <div class="thumb" title="Character sketch">Character sketch — coming soon</div>
+        <div class="thumb" title="Fan character">Fan character — Poppy/Cookie-inspired</div>
+        <div class="thumb" title="Digital painting">Digital painting — WIP</div>
+        <div class="thumb" title="Sketchbook study">Sketchbook study</div>
+        <div class="thumb" title="Colour study">Colour & light exploration</div>
+        <div class="thumb" title="Traditional drawing">Ink & pencil piece</div>
+      </div>
+    </section>
+
+    <section id="creations">
+      <h3>My Other Creations</h3>
+      <p>Explore some of my other creative website projects — from food design to fandoms and history.</p>
+      <div class="grid">
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=500&q=80" alt="Italian restaurant placeholder">
+          <h4>🍝 Italian Restaurant Landing Page</h4>
+          <p>A vibrant restaurant landing page concept featuring authentic Italian dishes and a warm colour palette.</p>
+          <a class="btn" href="#" target="_blank">Visit Site</a>
+        </div>
+        <div class="card">
+          <img class="card-img" src="https://github.com/sudishr1807-oss/sudishr.github.io/blob/main/Screenshot%20Spiderman.png?raw=true" alt="Spider-Man comic placeholder">
+          <h4>🕸️ Spider-Man Fanbase Creation</h4>
+          <p>An energetic web design dedicated to Spider-Man fans, showcasing character bios, media, and comics inspiration.</p>
+          <a class="btn" href="#" target="_blank">Visit Site</a>
+        </div>
+        <div class="card">
+          <img class="card-img" src="https://github.com/sudishr1807-oss/sudishr.github.io/blob/main/Screenshot%202025-11-06%20154506.png?raw=true" alt="Steam train placeholder">
+          <h4>🚂 GNR Stirling Single Website</h4>
+          <p>A tribute site for the iconic GNR Stirling Single steam locomotive — blending history with elegant presentation.</p>
+          <a class="btn" href="#" target="_blank">Visit Site</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="grid">
+        <div class="card">
+          <h3>Contact</h3>
+          <p>If you’d like to reach out — for feedback, encouragement, or future collaborations — feel free to drop me an email!</p>
+          <a class="btn" href="mailto:your-email@example.com">Email me</a>
+        </div>
+        <div class="card">
+          <h3>Next Steps</h3>
+          <ul style="margin-left:18px">
+            <li>Add artwork thumbnails and progress GIFs</li>
+            <li>Create a detailed About page with process photos</li>
+            <li>Include optional blog or sketch diary</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Favourite Inspirations</h3>
+          <ul style="margin-left:18px">
+            <li>Poppy Playtime — atmosphere & tension</li>
+            <li>Cookie Run Kingdom — colourful design & whimsy</li>
+            <li>Studio Ghibli — character emotion & storytelling</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top:28px;text-align:center;color:#333;opacity:0.9">Made with ❤️ by Sud — Student at The One Academy | © 2025</footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.thumb').forEach(t => t.addEventListener('click', () => {
+      const note = t.getAttribute('title') || 'Work in progress';
+      alert(note + '\n\nThis will be replaced by your artwork. Replace the placeholder in the #gallery section with your image.');
+    }))
+  </script>
+</body>
+</html>
